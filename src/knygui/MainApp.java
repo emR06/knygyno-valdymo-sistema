@@ -34,7 +34,8 @@ public class MainApp extends Application {
 		this.primaryStage = primaryStage;
 		this.primaryStage.setTitle("Knygyno valdymo sistema");
 		initRootLayout();
-		showOverview();
+		showLogin();
+		//showOverview();
 	}
 
 	public void initRootLayout() {
@@ -50,6 +51,17 @@ public class MainApp extends Application {
 		} catch (IOException e) {
 			e.printStackTrace();
 			System.out.println("BOMBO");
+		}
+	}
+	
+	public void showLogin() {
+		try {
+			FXMLLoader loader = new FXMLLoader();
+			loader.setLocation(MainApp.class.getResource("view/loginPage.fxml"));
+			AnchorPane loginPage = (AnchorPane) loader.load();
+			rootLayout.setCenter(loginPage);
+		} catch (IOException e) {
+			e.printStackTrace();
 		}
 	}
 	

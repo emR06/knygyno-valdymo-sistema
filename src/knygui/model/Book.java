@@ -69,7 +69,7 @@ public class Book {
 		this.title.set(title);
 	}
 	public void setAuthor(String author) {
-		this.author.set(author);;
+		this.author.set(author);
 	}
 	public void setGenre(String genre) {
 		this.genre.set(genre);

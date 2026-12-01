@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="knygui.view.loginController">
+   <opaqueInsets>
+      <Insets bottom="4.0" left="4.0" right="4.0" top="4.0" />
+   </opaqueInsets>
+   <children>
+      <TabPane fx:id="loginPane" prefHeight="600.0" prefWidth="600.0" tabClosingPolicy="UNAVAILABLE" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+        <tabs>
+          <Tab fx:id="loginTab" text="Prisijungimas">
+            <content>
+              <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+                     <children>
+                        <Label text="Prisijungimas prie paskyros" AnchorPane.leftAnchor="14.0" AnchorPane.topAnchor="14.0">
+                           <font>
+                              <Font size="24.0" />
+                           </font>
+                        </Label>
+                        <Separator layoutY="56.0" prefHeight="3.636376956326433" prefWidth="600.0021977938615" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="56.0" />
+                        <GridPane fx:id="loginTable" layoutX="14.0" layoutY="68.0" AnchorPane.leftAnchor="14.0" AnchorPane.topAnchor="68.0">
+                          <columnConstraints>
+                            <ColumnConstraints hgrow="SOMETIMES" maxWidth="154.54602059585193" minWidth="10.0" prefWidth="136.36413583022693" />
+                            <ColumnConstraints hgrow="SOMETIMES" maxWidth="90.90942391616441" minWidth="10.0" prefWidth="63.6365967677269" />
+                          </columnConstraints>
+                          <rowConstraints>
+                            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                          </rowConstraints>
+                           <children>
+                              <Label text="Username" />
+                              <TextField fx:id="loginUser" GridPane.rowIndex="1" />
+                              <Label text="Password" GridPane.rowIndex="2" />
+                              <PasswordField fx:id="loginPass" GridPane.rowIndex="3" />
+                           </children>
+                        </GridPane>
+                        <Button fx:id="loginButton" layoutX="14.0" layoutY="213.0" mnemonicParsing="false" onAction="#handleLogin" text="Prisijungti" />
+                        <Label fx:id="logErrorMessage" layoutX="14.0" layoutY="194.0" text="error" textFill="#dc1d1d" visible="false" />
+                     </children>
+                  </AnchorPane>
+            </content>
+          </Tab>
+          <Tab fx:id="createTab" text="Registravimas">
+            <content>
+              <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+                     <children>
+                        <Label text="Paskyros kūrimas" AnchorPane.leftAnchor="14.0" AnchorPane.topAnchor="14.0">
+                           <font>
+                              <Font size="24.0" />
+                           </font>
+                        </Label>
+                        <Separator layoutY="57.0" prefHeight="3.636376956326433" prefWidth="600.0021977938615" />
+                        <GridPane fx:id="creationTable" layoutX="12.0" layoutY="67.0" AnchorPane.leftAnchor="14.0">
+                           <columnConstraints>
+                              <ColumnConstraints hgrow="SOMETIMES" maxWidth="154.54602059585193" minWidth="10.0" prefWidth="136.36413583022693" />
+                              <ColumnConstraints hgrow="SOMETIMES" maxWidth="90.90942391616441" minWidth="10.0" prefWidth="63.6365967677269" />
+                           </columnConstraints>
+                           <rowConstraints>
+                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                           </rowConstraints>
+                           <children>
+                              <Label text="Username*" />
+                              <TextField fx:id="cUser" GridPane.rowIndex="1" />
+                              <Label text="Password*" GridPane.rowIndex="2" />
+                              <PasswordField fx:id="cPass" GridPane.rowIndex="3" />
+                           </children>
+                        </GridPane>
+                        <Separator layoutX="12.0" layoutY="196.0" prefHeight="3.0" prefWidth="295.0" />
+                        <GridPane fx:id="clientTable" layoutX="12.0" layoutY="200.0">
+                           <columnConstraints>
+                              <ColumnConstraints hgrow="SOMETIMES" maxWidth="154.54602059585193" minWidth="10.0" prefWidth="136.36413583022693" />
+                              <ColumnConstraints hgrow="SOMETIMES" maxWidth="90.90942391616441" minWidth="10.0" prefWidth="63.6365967677269" />
+                           </columnConstraints>
+                           <rowConstraints>
+                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                           </rowConstraints>
+                           <children>
+                              <Label text="Vardas*" />
+                              <TextField fx:id="cName" GridPane.rowIndex="1" />
+                              <Label text="Pavardė*" GridPane.rowIndex="2" />
+                              <TextField fx:id="cSurname" GridPane.rowIndex="3" />
+                              <Label layoutX="10.0" layoutY="76.0" text="El. paštas" GridPane.rowIndex="4" />
+                              <TextField fx:id="cEmail" layoutX="10.0" layoutY="101.0" GridPane.rowIndex="5" />
+                           </children>
+                        </GridPane>
+                        <GridPane fx:id="shipTable" hgap="16.0" layoutX="162.0" layoutY="197.0" prefHeight="182.0" prefWidth="353.0">
+                           <columnConstraints>
+                              <ColumnConstraints hgrow="SOMETIMES" maxWidth="181.81884781632166" minWidth="10.0" prefWidth="180.90972916397791" />
+                              <ColumnConstraints hgrow="SOMETIMES" maxWidth="160.00061049162522" minWidth="5.363659697581994" prefWidth="160.00061049162522" />
+                           </columnConstraints>
+                           <rowConstraints>
+                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                              <RowConstraints maxHeight="30.000109889693064" minHeight="10.0" prefHeight="30.000109889693064" vgrow="SOMETIMES" />
+                              <RowConstraints maxHeight="30.00010988969308" minHeight="10.0" prefHeight="30.00010988969308" vgrow="SOMETIMES" />
+                              <RowConstraints maxHeight="30.00010988969308" minHeight="10.0" prefHeight="30.00010988969308" vgrow="SOMETIMES" />
+                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                           </rowConstraints>
+                           <children>
+                              <Label text="Adresas*" />
+                              <TextField fx:id="cAddress" GridPane.rowIndex="1" />
+                              <Label text="Adresas 2" GridPane.rowIndex="2" />
+                              <TextField fx:id="cAddressTwo" GridPane.rowIndex="3" />
+                              <Label layoutX="10.0" layoutY="76.0" text="Miestas*" GridPane.rowIndex="4" />
+                              <TextField fx:id="cCity" layoutX="10.0" layoutY="101.0" GridPane.rowIndex="5" />
+                              <Label layoutX="10.0" layoutY="136.0" text="Šalis*" GridPane.columnIndex="1" />
+                              <TextField fx:id="cCountry" layoutX="10.0" layoutY="162.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                              <Label layoutX="10.0" layoutY="196.0" text="Pašto kodas*" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                              <TextField fx:id="cPost" layoutX="10.0" layoutY="222.0" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                              <Label layoutX="10.0" layoutY="256.0" text="Tel. nr.*" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                              <TextField fx:id="cNumber" layoutX="10.0" layoutY="282.0" prefHeight="27.0" prefWidth="192.0" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                           </children>
+                        </GridPane>
+                        <Button fx:id="createButton" alignment="BOTTOM_RIGHT" layoutX="12.0" layoutY="403.0" mnemonicParsing="false" onAction="#handleCreation" text="Sukurti" />
+                        <Label fx:id="cErrorMessage" layoutX="14.0" layoutY="384.0" text="error" textFill="#d31515" visible="false" />
+                     </children>
+                  </AnchorPane>
+            </content>
+          </Tab>
+        </tabs>
+      </TabPane>
+   </children>
+</AnchorPane>

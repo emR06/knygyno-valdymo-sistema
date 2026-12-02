@@ -12,6 +12,7 @@ import java.sql.Connection;
 import java.sql.ResultSet;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
+import java.sql.Statement;
 
 public class loginController {
 	//everytime i have to write these text fields out a tiny part of me dies
@@ -55,7 +56,7 @@ public class loginController {
 	//tabs
 	@FXML
 	private TabPane loginPane;
-	private User user;
+	private MainApp mainApp;
 	
 	public loginController() {
 	}
@@ -78,30 +79,136 @@ public class loginController {
 	private void handleLogin() {
 		if(validateInput()) {
 			String query = "SELECT role, UserID FROM user WHERE username = (?) AND password = (?)";
-			String user, pass, role = null;
-			user = cUser.getText();
-			pass = cPass.getText();
+			String username, pass, role = null;
+			int id;
+			username = loginUser.getText();
+			pass = loginPass.getText();
 			try {
 				Connection con = ConnectionHandler.getConnection();
 				PreparedStatement pst = con.prepareStatement(query);
-				pst.setString(1, user);
+				pst.setString(1, username);
 				pst.setString(2, pass);
 				ResultSet rs = pst.executeQuery();
+				rs.next();
 				role = rs.getString("role");
+				id = rs.getInt("UserID");
+				con.close();
+				
+				switch (role) {
+				case "user":
+					ConnectionHandler.changeConnection(role, "passwordUser");
+					break;
+				case "admin":
+					ConnectionHandler.changeConnection(role, "password");
+					break;
+				case "manager":
+					ConnectionHandler.changeConnection(role, "BigBeautifulPassword");
+				}
+				User.setRole(role);
+				User.setID(id);
+				setMainApp(mainApp);
+				mainApp.showOverview();
+				//AUUUUUUUUUUUUUUUUUUUUGH JEI VEIKIA TAI VEIKIA AUGHGHGHGHGHGH
 			} catch (SQLException e) {
 				e.printStackTrace();
 			}
-			ConnectionHandler.changeConnection(role,"123"); //123 is a placeholder for now
 		}
 	}
+
 	
 	@FXML
 	private void handleCreation() {
 		if(validateInput()) {
-			user.setUsername(cUser.getText());
-			user.setPassword(cPass.getText());
-			
+			//lord have mercy for the sins ive commited here. i just want this to be done with
+			String query = "INSERT INTO user VALUES ((?), (?), (?), 'user')";
+			String queryID;
+			String username, pass;
+			int id;
+			username = cUser.getText();
+			pass = cPass.getText();
+			try {
+				queryID = "SELECT UserID FROM user ORDER BY UserID DESC LIMIT 1";
+				Connection con = ConnectionHandler.getConnection();
+				PreparedStatement pst = con.prepareStatement(queryID);
+				ResultSet rs = pst.executeQuery();
+				rs.next();
+				int uid = rs.getInt("UserID");
+				uid += 1;
+				
+				query = "INSERT INTO user VALUES ((?), (?), (?), 'user')";
+				pst = con.prepareStatement(query);
+				pst.setInt(1, uid);
+				pst.setString(2, username);
+				pst.setString(3, pass);
+				pst.execute();
+				
+				queryID = "SELECT CountryID FROM country ORDER BY CountryID DESC LIMIT 1";
+				pst = con.prepareStatement(queryID);
+				rs = pst.executeQuery();
+				rs.next();
+				int countryID = rs.getInt("CountryID");
+				countryID += 1;
+				
+				query = "INSERT INTO country VALUES ((?), (?))";
+				pst = con.prepareStatement(query);
+				pst.setInt(1, countryID);
+				pst.setString(2, cCountry.getText());
+				pst.execute();
+				
+				queryID = "SELECT CityID FROM city ORDER BY CityID DESC LIMIT 1";
+				pst = con.prepareStatement(queryID);
+				rs = pst.executeQuery();
+				rs.next();
+				int cityID = rs.getInt("CityID");
+				countryID += 1;
+				
+				query = "INSERT INTO city VALUES ((?), (?), (?))";
+				pst = con.prepareStatement(query);
+				pst.setInt(1, countryID);
+				pst.setInt(2, cityID);
+				pst.setString(3, cCity.getText());
+				
+				queryID = "SELECT AddressID FROM shipaddress ORDER BY AddressID DESC LIMIT 1";
+				pst = con.prepareStatement(queryID);
+				rs = pst.executeQuery();
+				rs.next();
+				int adressID = rs.getInt("AddressID");
+				adressID += 1;
+				
+				query = "INSERT INTO shipaddress VALUES ((?), (?), (?), (?), (?), (?), (?))";
+				pst = con.prepareStatement(query);
+				pst.setInt(1, adressID);
+				pst.setInt(2, countryID);
+				pst.setInt(3, cityID);
+				pst.setString(4, cAddress.getText());
+				pst.setString(5, cAddressTwo.getText());
+				pst.setString(6, cPost.getText());
+				pst.setString(7, cNumber.getText());
+				pst.execute();
+				
+				query = "INSERT INTO customer VALUES ((?), (?), (?), (?), (?)";
+				pst = con.prepareStatement(query);
+				pst.setInt(1, uid);
+				pst.setString(2, cName.getText());
+				pst.setString(3, cSurname.getText());
+				pst.setString(4, cEmail.getText());
+				pst.setInt(5, adressID);
+				
+				User.setRole("user");
+				User.setID(uid);
+				
+				con.close();
+				setMainApp(mainApp);
+				mainApp.showOverview();
+				//IT WORKS I DONT CARE ANYMORE IT WORKS IT WORKS IT WORKS IT WORKS
+			} catch (SQLException e) {
+				e.printStackTrace();
+			}
 		}
+	}
+	
+	public void setMainApp(MainApp mainApp) {
+		this.mainApp = mainApp;
 	}
 	
 	private boolean userExists(String user, String pass) {
@@ -148,6 +255,11 @@ public class loginController {
 				if(rf.getText().length() == 0) {
 					error += "Pažymėtas laukas negali būti tuščias.";
 					break;
+				} else {
+					if(userExists(cUser.getText(), cPass.getText())) {
+						error += "Paskyra jau egzistuoja.";
+						break;
+					}
 				}
 			}
 			break;

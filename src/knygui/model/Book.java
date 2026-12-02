@@ -27,10 +27,12 @@ public class Book {
 	private final IntegerProperty quantity;
 	private final FloatProperty price;
 	private final FloatProperty rating;
+	private final StringProperty coverUrl;
+	private final StringProperty lang;
 	
 	//constructors
 	//"i want a 0,5l redbull" -Sun Tzu, 2026/11/30
-	public Book(String bname, String aname, String gname, LocalDate rdate, int quant, float pr, float rate) {
+	public Book(String bname, String aname, String gname, String lname, String curl, LocalDate rdate, int quant, float pr, float rate) {
 		this.title = new SimpleStringProperty(bname);
 		this.author = new SimpleStringProperty(aname);
 		this.genre = new SimpleStringProperty(gname);
@@ -38,6 +40,8 @@ public class Book {
 		this.quantity = new SimpleIntegerProperty(quant);
 		this.price = new SimpleFloatProperty(pr);
 		this.rating = new SimpleFloatProperty(rate);
+		this.coverUrl = new SimpleStringProperty(curl);
+		this.lang = new SimpleStringProperty(lname);
 		//insert yanderedev spaghetti code image
 	}
 	

@@ -6,12 +6,13 @@ public class UserConnection {
 	private String pass;
 
 	//constructor
+
 	public UserConnection(String user, String pass) {
 		this.url = "jdbc:mysql://localhost:3306/bookstore";
 		this.user = user;
 		this.pass = pass;
 	}
-	
+
 	//setters for login
 	public void setUser(String name) {
 		this.user = name;

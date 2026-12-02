@@ -36,6 +36,7 @@ CREATE TABLE `author` (
 
 LOCK TABLES `author` WRITE;
 /*!40000 ALTER TABLE `author` DISABLE KEYS */;
+INSERT INTO `author` VALUES (1,'Freida','McFadden'),(2,'Simonas','Bartkus');
 /*!40000 ALTER TABLE `author` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -68,6 +69,7 @@ CREATE TABLE `book` (
 
 LOCK TABLES `book` WRITE;
 /*!40000 ALTER TABLE `book` DISABLE KEYS */;
+INSERT INTO `book` VALUES (1,1,'Niekada nemeluok','2026-01-01',1,'lorem ipsum',24.99,3,4.50),(2,2,'Aviacinis rokenrolas','2026-02-02',1,'lorem ipsum',30.59,6,4.20);
 /*!40000 ALTER TABLE `book` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -141,6 +143,7 @@ CREATE TABLE `city` (
 
 LOCK TABLES `city` WRITE;
 /*!40000 ALTER TABLE `city` DISABLE KEYS */;
+INSERT INTO `city` VALUES (1,1,'Vilnius');
 /*!40000 ALTER TABLE `city` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -164,6 +167,7 @@ CREATE TABLE `country` (
 
 LOCK TABLES `country` WRITE;
 /*!40000 ALTER TABLE `country` DISABLE KEYS */;
+INSERT INTO `country` VALUES (1,'Lietuva');
 /*!40000 ALTER TABLE `country` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -187,7 +191,40 @@ CREATE TABLE `cover` (
 
 LOCK TABLES `cover` WRITE;
 /*!40000 ALTER TABLE `cover` DISABLE KEYS */;
+INSERT INTO `cover` VALUES (1,'../resources/1788347015_Niekada_nemeluok__2D_front_s.png'),(2,'../resources/cover-tdOyVPjk.jpg');
 /*!40000 ALTER TABLE `cover` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `customer`
+--
+
+DROP TABLE IF EXISTS `customer`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `customer` (
+  `CustID` int NOT NULL,
+  `UserID` int NOT NULL,
+  `name` varchar(45) NOT NULL,
+  `surname` varchar(45) NOT NULL,
+  `email` varchar(255) DEFAULT NULL,
+  `AddressID` int NOT NULL,
+  PRIMARY KEY (`CustID`,`UserID`,`AddressID`),
+  KEY `UserID_idx` (`UserID`),
+  KEY `AddressID_idx` (`AddressID`),
+  CONSTRAINT `AddressID` FOREIGN KEY (`AddressID`) REFERENCES `shipaddress` (`AddressID`),
+  CONSTRAINT `UserID` FOREIGN KEY (`UserID`) REFERENCES `user` (`UserID`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `customer`
+--
+
+LOCK TABLES `customer` WRITE;
+/*!40000 ALTER TABLE `customer` DISABLE KEYS */;
+INSERT INTO `customer` VALUES (1,3,'user','userdenis','email@email.com',1);
+/*!40000 ALTER TABLE `customer` ENABLE KEYS */;
 UNLOCK TABLES;
 
 --
@@ -233,6 +270,7 @@ CREATE TABLE `language` (
 
 LOCK TABLES `language` WRITE;
 /*!40000 ALTER TABLE `language` DISABLE KEYS */;
+INSERT INTO `language` VALUES (1,'Lietuvių');
 /*!40000 ALTER TABLE `language` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -317,6 +355,7 @@ CREATE TABLE `shipaddress` (
 
 LOCK TABLES `shipaddress` WRITE;
 /*!40000 ALTER TABLE `shipaddress` DISABLE KEYS */;
+INSERT INTO `shipaddress` VALUES (1,1,1,'your mom st','','0000','1456767');
 /*!40000 ALTER TABLE `shipaddress` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -355,4 +394,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-01 23:25:48
+-- Dump completed on 2026-12-02 17:11:05

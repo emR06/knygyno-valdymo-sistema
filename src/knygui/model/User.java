@@ -3,32 +3,21 @@ package knygui.model;
 
 //class to store user info
 public class User {
-	private int userID;
-	private String username;
-	private String password;
-	private String role;
-	
-	public User(String user, String pass, String role) {
-		this.username = user;
-		this.password = pass;
-		this.role = role;
-	}
+	private static int userID;
+	private static String role;
 	
 	//setter
-	public void setUsername(String username) {
-		this.username = username;
+	public static void setRole(String rol) {
+		role = rol;
 	}
-	public void setPassword(String password) {
-		this.password = password;
-	}
-	public void setRole(String role) {
-		this.role = role;
-	}
-	public void setID(int id) {
-		this.userID = id;
+	public static void setID(int id) {
+		userID = id;
 	}
 	//getter
-	public String getRole() {
-		return this.role;
+	public static int getID() {
+		return userID;
+	}
+	public static String getRole() {
+		return role;
 	}
 }

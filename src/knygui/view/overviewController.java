@@ -2,6 +2,7 @@ package knygui.view;
 
 //import time
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
@@ -21,13 +22,15 @@ public class overviewController {
 	@FXML
 	private TabPane tabOverview;
 	@FXML
-	private Tab clientCart, editBook, clientOrder;
+	private Tab clientCart, clientOrder;
 	
 	//oh my gad brah i dont remember what i put in the gui
 	@FXML
 	private Label titleLabel, authorLabel, genreLabel, rdLabel, quantityLabel, priceLabel, ratingLabel, langLabel;
 	@FXML
 	private AnchorPane bookView;
+	@FXML
+	private Button addCart, addBook, removeBook, editBook;
 	
 	private MainApp mainApp;
 	
@@ -44,7 +47,6 @@ public class overviewController {
 		
 		switch (User.getRole()) {
 		case "user":
-			hideTab(editBook);
 			hideTab(clientOrder);
 			break;
 		case "manager":
@@ -60,7 +62,7 @@ public class overviewController {
 	
 	public void setMainApp(MainApp mainApp) {
 		this.mainApp = mainApp;
-		//bookList.setItems(mainApp.getBookData());
+		bookList.setItems(mainApp.getBooks());
 	}
 	
 	private void showDetails(Book book) {
@@ -81,5 +83,33 @@ public class overviewController {
 	
 	private void hideTab(Tab tab) {
 		tabOverview.getTabs().remove(tab);
+	}
+	
+	private void hideButton(Button button) {
+		button.setVisible(false);
+	}
+	
+	@FXML
+	private void handleDeleteBook() {
+		int selectedIndex = bookList.getSelectionModel().getSelectedIndex();
+		bookList.getItems().remove(selectedIndex);
+	}
+	
+	@FXML
+	private void handleEditBook() {
+		Book selectedBook = bookList.getSelectionModel().getSelectedItem();
+		boolean okClicked = mainApp.showEditBookDialog(selectedBook);
+		if (okClicked) {
+			showDetails(selectedBook);
+		}
+	}
+	
+	@FXML
+	private void handleNewBook() {
+		Book tempBook = new Book();
+		boolean okClicked = mainApp.showEditBookDialog(tempBook);
+		if (okClicked) {
+			mainApp.getBooks().add(tempBook);
+		}
 	}
 }

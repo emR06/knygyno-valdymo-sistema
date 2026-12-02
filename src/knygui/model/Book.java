@@ -29,10 +29,15 @@ public class Book {
 	private final FloatProperty rating;
 	private final StringProperty coverUrl;
 	private final StringProperty lang;
+	private int bookID;
 	
 	//constructors
 	//"i want a 0,5l redbull" -Sun Tzu, 2026/11/30
-	public Book(String bname, String aname, String gname, String lname, String curl, LocalDate rdate, int quant, float pr, float rate) {
+	
+	
+	
+	public Book(int id, String bname, String aname, String gname, String lname, String curl,
+			LocalDate rdate, int quant, float pr, float rate) {
 		this.title = new SimpleStringProperty(bname);
 		this.author = new SimpleStringProperty(aname);
 		this.genre = new SimpleStringProperty(gname);
@@ -42,7 +47,11 @@ public class Book {
 		this.rating = new SimpleFloatProperty(rate);
 		this.coverUrl = new SimpleStringProperty(curl);
 		this.lang = new SimpleStringProperty(lname);
-		//insert yanderedev spaghetti code image
+		this.bookID = id;
+	}
+	
+	public Book() {
+		this(0, null, null, null, null, null, null, 0, 0, 0);
 	}
 	
 	//getters
@@ -67,6 +76,12 @@ public class Book {
 	public float getRating() {
 		return rating.get();
 	}
+	public float getBookID() {
+		return this.bookID;
+	}
+	public String getLang() {
+		return lang.get();
+	}
 	
 	//setters
 	public void setTitle(String title) {
@@ -89,6 +104,15 @@ public class Book {
 	}
 	public void setRating(float rating) {
 		this.rating.set(rating);
+	}
+	public void setLang(String language) {
+		this.lang.set(language);
+	}
+	public void setCurl(String url) {
+		this.coverUrl.set(url);
+	}
+	public void setID(int id) {
+		this.bookID = id;
 	}
 	//now listening to: Captain Royal Dominguez from the Inscryption OST
 	

@@ -22,6 +22,8 @@ import knygui.view.editBookDialogController;
 import knygui.view.loginController;
 import knygui.jdbc.ConnectionHandler;
 import knygui.model.Book;
+import knygui.model.CartItem;
+import knygui.model.Order;
 
 public class MainApp extends Application {
 	private Stage primaryStage;
@@ -29,13 +31,28 @@ public class MainApp extends Application {
 	private User user;
 	
 	private ObservableList<Book> bookData = FXCollections.observableArrayList();
+	private ObservableList<CartItem> itemData = FXCollections.observableArrayList();
+	private ObservableList<Order> orderData = FXCollections.observableArrayList();
 	
 	public ObservableList<Book> getBooks(){
 		return bookData;
 	}
-	
 	public void setBooks(ObservableList<Book> bookData) {
 		this.bookData = bookData;
+	}
+	
+	public ObservableList<CartItem> getCartItems(){
+		return itemData;
+	}
+	public void setCartItem(ObservableList<CartItem> cartData) {
+		this.itemData = cartData;
+	}
+	
+	public ObservableList<Order> getOrder(){
+		return orderData;
+	}
+	public void setOrders(ObservableList<Order> order) {
+		this.orderData = order;
 	}
 	
 	@Override
@@ -122,6 +139,30 @@ public class MainApp extends Application {
 		}
 	}
 	
+	public void loadOrderData() {
+		String query = "select distinct c.*, a.*, r.ReceiptID "+
+					   " from receipt r, customer c, shipaddress a "+
+					   " where r.CustID = c.CustID AND c.AddressID = a.AddressID";
+		String name, surname;
+		int rid, cid, phone;
+		try {
+			Connection con = ConnectionHandler.getConnection();
+			PreparedStatement pst = con.prepareStatement(query);
+			ResultSet rs = pst.executeQuery();
+			
+			while(rs.next()) {
+				name = rs.getString("name");
+				surname = rs.getString("surname");
+				phone = rs.getInt("phone");
+				rid = rs.getInt("ReceiptID");
+				cid = rs.getInt("CustID");
+				orderData.add(new Order(name, surname, phone, rid, cid));
+			}
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+	}
+	
 	public boolean showEditBookDialog(Book book) {
 		try {
 			FXMLLoader loader = new FXMLLoader();
@@ -145,6 +186,7 @@ public class MainApp extends Application {
 			return false;
 		}
 	}
+
 	
 	public static void main(String[] args) {
 		launch(args);

@@ -185,13 +185,21 @@ public class loginController {
 				pst.setString(7, cNumber.getText());
 				pst.execute();
 				
-				query = "INSERT INTO customer VALUES ((?), (?), (?), (?), (?)";
+				queryID = "SELECT CustID FROM customer ORDER BY CustID DESC LIMIT 1";
+				pst = con.prepareStatement(queryID);
+				rs = pst.executeQuery();
+				rs.next();
+				int custID = rs.getInt("CustID") + 1;
+				
+				query = "INSERT INTO customer VALUES ((?), (?), (?), (?), (?), (?))";
 				pst = con.prepareStatement(query);
-				pst.setInt(1, uid);
-				pst.setString(2, cName.getText());
-				pst.setString(3, cSurname.getText());
-				pst.setString(4, cEmail.getText());
-				pst.setInt(5, adressID);
+				pst.setInt(1, custID);
+				pst.setInt(2, uid);
+				pst.setString(3, cName.getText());
+				pst.setString(4, cSurname.getText());
+				pst.setString(5, cEmail.getText());
+				pst.setInt(6, adressID);
+				pst.execute();
 				
 				User.setRole("user");
 				User.setID(uid);

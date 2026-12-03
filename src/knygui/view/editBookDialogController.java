@@ -130,6 +130,7 @@ public class editBookDialogController {
 				pst.setFloat(7, Float.parseFloat(editPrice.getText()));
 				pst.setInt(8, Integer.parseInt(editQ.getText()));
 				pst.setFloat(9, Float.parseFloat(editRate.getText()));
+				pst.execute();
 				//jesus christ
 				//now do the same for the other thing
 				book.setTitle(editTitle.getText());
@@ -178,7 +179,7 @@ public class editBookDialogController {
 		String error = "";
 		errorLabel.setVisible(false);
 		for(TextField rf: requiredFields) {
-			if (rf.getText().length() == 0) {
+			if (rf.getText() == null) {
 				error += "Laukas negali būti tuščias.";
 				break;
 			}

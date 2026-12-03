@@ -34,8 +34,6 @@ public class Book {
 	//constructors
 	//"i want a 0,5l redbull" -Sun Tzu, 2026/11/30
 	
-	
-	
 	public Book(int id, String bname, String aname, String gname, String lname, String curl,
 			LocalDate rdate, int quant, float pr, float rate) {
 		this.title = new SimpleStringProperty(bname);
@@ -76,7 +74,7 @@ public class Book {
 	public float getRating() {
 		return rating.get();
 	}
-	public float getBookID() {
+	public int getBookID() {
 		return this.bookID;
 	}
 	public String getLang() {
